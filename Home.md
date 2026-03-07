@@ -1,12 +1,17 @@
 # Docker Creation and Deployment
 
-## Dockerfile:
+## Dockerfile
 
 To create the dockerfile, we go to the working directory of the project and run 'docker init'. This asks us a bunch of questions and we answer as follows:
+
 ? What application platform does your project use? Node
+
 ? What version of Node do you want to use? 24.13.1
+
 ? Which package manager do you want to use? npm
+
 ? What command do you want to use to start the app? npx serve .
+
 ? What port does your server listen on? 3000
 <img width="984" height="833" alt="dockerinit" src="https://github.com/user-attachments/assets/caceb8ca-2468-4a05-8bba-268ccbf2ff3d" />
 
@@ -17,7 +22,7 @@ Next, we cd into the DockerContainer folder we made and run 'docker compose up -
 
 Then, we just do 'docker login' to authenticate. Then we do 'docker tag <local image name> <username/image name>'. For us this would be 'docker tag dockercontainer-server litony396/cs651proj1:latest'. Then we just do 'docker push litony396/cs651proj1:latest'. The image is now uploaded on DockerHub.
 
-## AWS EC2 Deployment:
+## AWS EC2 Deployment
 
 ### Creating the Task
 
