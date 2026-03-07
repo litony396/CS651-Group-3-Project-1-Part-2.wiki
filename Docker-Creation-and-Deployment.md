@@ -65,9 +65,9 @@ Then, give the instance a name, select an Ubuntu image that is free-tier eligibl
 
 <img width="1919" height="1079" alt="ec2ami" src="https://github.com/user-attachments/assets/bfe0e77f-9cbc-4a11-a910-cf6d742f1509" />
 
-Then, use a key pair for the login. For the network settings, create a new security group that allows HTTPS traffic from the internet so that we can connect to it later on when the container is deployed. 
+Then, use a key pair for the login. For the network settings, create a new security group that allows HTTP traffic from the internet so that we can connect to it later on when the container is deployed. 
 
-<img width="1919" height="1079" alt="ec2network" src="https://github.com/user-attachments/assets/32c8d8d7-dd83-4b25-8343-f47ddbb63f49" />
+<img width="1919" height="1079" alt="ec2network" src="https://github.com/user-attachments/assets/199ba778-6965-40b3-a71e-83fa8b251cff" />
 
 Then, we have to go into advanced details and set IAM instance profile to LabInstanceProfile so it has the proper permissions.
 
