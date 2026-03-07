@@ -19,6 +19,7 @@ We modify the compose file a bit to fit what we want. Inside of the compose.yaml
 Next, we cd into the DockerContainer folder we made and run 'docker compose up --build' (Docker desktop needs to be open).
 
 Then, we just do 'docker login' to authenticate. Then we do 'docker tag <local image name> <username/image name>'. For us this would be 'docker tag dockercontainer-server litony396/cs651proj1:latest'. Then we just do 'docker push litony396/cs651proj1:latest'. The image is now uploaded on DockerHub.
+<img width="908" height="454" alt="dockerpush" src="https://github.com/user-attachments/assets/d48887cf-9133-490e-8738-de6c1ac2ec77" />
 
 ## AWS EC2 Deployment
 
