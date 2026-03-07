@@ -2,6 +2,20 @@
 
 ## Dockerfile:
 
+To create the dockerfile, we go to the working directory of the project and run 'docker init'. This asks us a bunch of questions and we answer as follows:
+? What application platform does your project use? Node
+? What version of Node do you want to use? 24.13.1
+? Which package manager do you want to use? npm
+? What command do you want to use to start the app? npx serve .
+? What port does your server listen on? 3000
+<img width="984" height="833" alt="dockerinit" src="https://github.com/user-attachments/assets/caceb8ca-2468-4a05-8bba-268ccbf2ff3d" />
+
+We modify the compose file a bit to fit what we want. Inside of the compose.yaml we generated, we change the context of the build to '..' and the dockerfile locatino to DockerContainer/dockerfile since we want to store this container in a separate folder per the project spec. Also, we want our application to be able to just input the IP of the EC2 instance later instead of having to put a :3000 after it, so we make port 80 bind to 3000 in the ports section of the compose.yaml.
+<img width="551" height="282" alt="composeedits" src="https://github.com/user-attachments/assets/2d682471-97a3-4f2d-867e-d0a216c85a1f" />
+
+Next, we cd into the DockerContainer folder we made and run 'docker compose up --build' (Docker desktop needs to be open).
+
+Then, we just do 'docker login' to authenticate. Then we do 'docker tag <local image name> <username/image name>'. For us this would be 'docker tag dockercontainer-server litony396/cs651proj1:latest'. Then we just do 'docker push litony396/cs651proj1:latest'. The image is now uploaded on DockerHub.
 
 ## AWS EC2 Deployment:
 
