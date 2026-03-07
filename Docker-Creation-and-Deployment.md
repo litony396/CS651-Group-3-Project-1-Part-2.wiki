@@ -1,5 +1,3 @@
-# Docker Creation and Deployment
-
 ## Dockerfile
 
 To create the dockerfile, we go to the working directory of the project and run 'docker init'. This asks us a bunch of questions and we answer as follows:
