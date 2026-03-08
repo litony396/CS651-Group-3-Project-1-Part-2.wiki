@@ -27,21 +27,21 @@ Then, we just do 'docker login' to authenticate. Then we do 'docker tag <local i
 
 In the AWS console, go to the ECS Console and then Task Definitions on the left. Then Create a new task.
 
-<img width="1919" height="1079" alt="taskdefinitions" src="https://github.com/user-attachments/assets/5fae144c-fdd3-45cf-99fb-59b0b1ecf229" />
+<img width="100%" alt="taskdefinitions" src="https://github.com/user-attachments/assets/5fae144c-fdd3-45cf-99fb-59b0b1ecf229" />
 
 Give the task a name, set the launch type to Amazon EC2 Instances, OS to Linux/X86_64, network mode to bridge. 
 For task size, since we are using a t3.micro EC2 instance, we need to make sure this is small enough that it can run on the machine. The task should not need much power, so we set CPU to 1 vCPU and memory to .5 GB.
 Next, set the task execution role to LabRole. Do not set the task role because it requires permissions that our learner accounts do not have access to, so trying to start the task will run into an error.
 
-<img width="1919" height="1079" alt="taskinfrastructure" src="https://github.com/user-attachments/assets/6c80930e-93a4-4bae-b510-bcc09da7f6a9" />
+<img width="100%" alt="taskinfrastructure" src="https://github.com/user-attachments/assets/6c80930e-93a4-4bae-b510-bcc09da7f6a9" />
 
 Next, we have to add the container with our docker image. Give the container a name. Then, we add the image url of the image we uploaded earlier. If this is a private image, we can turn on private registry authentication and give our secret manager's ARN (We show how to create that at the very end since it is not as important to the main process). For the port mappings, set the host port to 80 and container port to whatever the application is listening on. In our case it is 3000 so we set it to that.
 
-<img width="1919" height="1079" alt="taskcontainer" src="https://github.com/user-attachments/assets/a26cf62c-e04d-4202-b0d2-c61ee27c3441" />
+<img width="100%" alt="taskcontainer" src="https://github.com/user-attachments/assets/a26cf62c-e04d-4202-b0d2-c61ee27c3441" />
 
 For resource allocation limits, since this is the only container for this task, we can just allocate all the resources for this. So we set the CPU to 1 and memory hard limit to .5 to reflect what we set earlier. We can make the memory soft limit slightly lower at .3 instead. Finally, we turn off log collection since we do not need it and we were having deploying when it was on.
  
-<img width="1919" height="1079" alt="taskcontainer2" src="https://github.com/user-attachments/assets/d30ad69f-031f-42ab-85c0-e72568f14c26" />
+<img width="100%" alt="taskcontainer2" src="https://github.com/user-attachments/assets/d30ad69f-031f-42ab-85c0-e72568f14c26" />
 
 Then, you can scroll all the way down and press create at the bottom.
 
@@ -49,29 +49,29 @@ Then, you can scroll all the way down and press create at the bottom.
 
 Next, in the ECS console, go to the clusters section. Then, click create cluster in the top right.
 
-<img width="1919" height="1079" alt="clusters" src="https://github.com/user-attachments/assets/44dd6b71-d38d-4208-a2de-f932b5afb42b" />
+<img width="100%" alt="clusters" src="https://github.com/user-attachments/assets/44dd6b71-d38d-4208-a2de-f932b5afb42b" />
 
 Give it a name and choose a Fargate infrastructure. Then press create at the bottom.
 
-<img width="1919" height="1079" alt="clustercreate" src="https://github.com/user-attachments/assets/9902f52f-56b2-4cd6-a13d-709213186f05" />
+<img width="100%" alt="clustercreate" src="https://github.com/user-attachments/assets/9902f52f-56b2-4cd6-a13d-709213186f05" />
 
 ### Creating the EC2 Instance
 
 Go to the EC2 console, then the instances section on the left, and then press launch instance.
 
-<img width="1919" height="1079" alt="ec2" src="https://github.com/user-attachments/assets/9a2a11a6-69b8-4ce6-b833-a01fd5fc5e01" />
+<img width="100%" alt="ec2" src="https://github.com/user-attachments/assets/9a2a11a6-69b8-4ce6-b833-a01fd5fc5e01" />
 
 Then, give the instance a name, select an Ubuntu image that is free-tier eligible and uses a 64-bit (x86) architecture. Select a t3.micro instance type since it is free tier eligible.
 
-<img width="1919" height="1079" alt="ec2ami" src="https://github.com/user-attachments/assets/bfe0e77f-9cbc-4a11-a910-cf6d742f1509" />
+<img width="100%" alt="ec2ami" src="https://github.com/user-attachments/assets/bfe0e77f-9cbc-4a11-a910-cf6d742f1509" />
 
 Then, use a key pair for the login. For the network settings, create a new security group that allows HTTP traffic from the internet so that we can connect to it later on when the container is deployed. 
 
-<img width="1919" height="1079" alt="ec2network" src="https://github.com/user-attachments/assets/199ba778-6965-40b3-a71e-83fa8b251cff" />
+<img width="100%" alt="ec2network" src="https://github.com/user-attachments/assets/199ba778-6965-40b3-a71e-83fa8b251cff" />
 
 Then, we have to go into advanced details and set IAM instance profile to LabInstanceProfile so it has the proper permissions.
 
-<img width="1919" height="1079" alt="ec2IAM" src="https://github.com/user-attachments/assets/f6d2c8b1-443f-43ea-acc6-9bdd332e7f8e" />
+<img width="100%" alt="ec2IAM" src="https://github.com/user-attachments/assets/f6d2c8b1-443f-43ea-acc6-9bdd332e7f8e" />
 
 Since Ubuntu is not pre-configured with ECS, we will have to download it and start it up in order for it to connect to our cluster. To do this, got to advanced details, scroll all the way to the bottom, then paste this script in user data (generated by Gemini):
 
@@ -97,20 +97,20 @@ amazon/amazon-ecs-agent:latest
 
 This will install docker, make the appropriate directories which ECS needs, adds our cluster to the ecs.config, then runs the ecs agent.
 
-<img width="1919" height="1079" alt="ec2userdata" src="https://github.com/user-attachments/assets/eb64ff65-c40d-40a8-b3d7-f879a9083207" />
+<img width="100%" alt="ec2userdata" src="https://github.com/user-attachments/assets/eb64ff65-c40d-40a8-b3d7-f879a9083207" />
 
 Now, we can launch the instance.
 
 ### Deploying Task
 We go to to the cluster we created earlier and go to the task section. Then, we click the button to run a new task.
 
-<img width="1919" height="1079" alt="create" src="https://github.com/user-attachments/assets/0b759500-6b88-4beb-8191-5d2d3594e992" />
+<img width="100%" alt="create" src="https://github.com/user-attachments/assets/0b759500-6b88-4beb-8191-5d2d3594e992" />
 
 We select the task we created earlier.
 
-<img width="1919" height="1079" alt="selecttask" src="https://github.com/user-attachments/assets/e0bbb05b-9df4-416f-be23-df1f1808c2a3" />
+<img width="100%" src="https://github.com/user-attachments/assets/e0bbb05b-9df4-416f-be23-df1f1808c2a3" />
 
 Then, we set the compute option to launch type and select EC2. Then we can create the task at the bottom. 
-<img width="1919" height="1079" alt="tasklaunch" src="https://github.com/user-attachments/assets/f0f9739f-783b-49fe-b3cb-5f066a163875" />
+<img width="100%" alt="tasklaunch" src="https://github.com/user-attachments/assets/f0f9739f-783b-49fe-b3cb-5f066a163875" />
 
 Now, we can go to the public IP address of the EC2 instance we made earlier to access our site.
