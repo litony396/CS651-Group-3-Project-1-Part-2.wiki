@@ -114,3 +114,16 @@ Then, we set the compute option to launch type and select EC2. Then we can creat
 <img width="100%" alt="tasklaunch" src="https://github.com/user-attachments/assets/f0f9739f-783b-49fe-b3cb-5f066a163875" />
 
 Now, we can go to the public IP address of the EC2 instance we made earlier to access our site.
+
+### (Optional) Authenticating with DockerHub with AWS Secret Manager
+When creating the task definition, we mentioned that since our Docker image was private we had to upload our DockerHub credentials in the form of an AWS secret in order to authenticate this. To do this, first just go to the AWS secret manager console. Store a new secret by pressing the button at the top right.
+<width="100%" alt="secretconsole" src="https://github.com/user-attachments/assets/c106c733-32ea-42f6-b839-755a1818e37a" />
+
+Then, choose "Other type of secret" and put in key value pairs of (username, actual username) and (password, actual password). Then click next.
+<width="100% alt="secretcreate" src="https://github.com/user-attachments/assets/700df5fa-f047-4dd1-89ba-b448cc961188" />
+
+Then, give the secret a name.
+<width="100%" alt="secretname" src="https://github.com/user-attachments/assets/447fadc5-39d2-49d8-88b4-17d1a715e7b9" />
+
+Now, you can just click next through the last two screens and the secret is made. The secret ARN listed on its page is used when the task container asks for a secret ARN.
+<width="100%" alt="secretarn" src="https://github.com/user-attachments/assets/d7e93d46-2430-4cc4-aeb4-6a1111afb60f" />
