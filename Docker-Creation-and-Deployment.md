@@ -120,7 +120,7 @@ When creating the task definition, we mentioned that since our Docker image was 
 <img width="100%" alt="secretconsole" src="https://github.com/user-attachments/assets/c106c733-32ea-42f6-b839-755a1818e37a" />
 
 Then, choose "Other type of secret" and put in key value pairs of (username, actual username) and (password, actual password). Then click next.
-<img width="100% alt="secretcreate" src="https://github.com/user-attachments/assets/700df5fa-f047-4dd1-89ba-b448cc961188" />
+<img width="100%" alt="secretcreate" src="https://github.com/user-attachments/assets/700df5fa-f047-4dd1-89ba-b448cc961188" />
 
 Then, give the secret a name.
 <img width="100%" alt="secretname" src="https://github.com/user-attachments/assets/447fadc5-39d2-49d8-88b4-17d1a715e7b9" />
