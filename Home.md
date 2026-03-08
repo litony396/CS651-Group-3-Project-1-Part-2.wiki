@@ -1,7 +1,7 @@
 ## Deployed Website:
 
 ### EC2 Instance (for IP)
-<alt="ip" src="https://github.com/user-attachments/assets/d335dcb6-e457-4144-b588-1e37eefc9000" />
+<img width="100%" alt="ip" src="https://github.com/user-attachments/assets/d335dcb6-e457-4144-b588-1e37eefc9000" />
 
 ### Homepage
 <img width="1919" height="1079" alt="home" src="https://github.com/user-attachments/assets/90a98c7c-4429-4029-8ee0-e6aa0e6ef3be" />
